@@ -26,7 +26,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const raw = (article.metaTitle || article.title).replace(/\s*\|\s*Veldex Fabrications\s*$/i, '');
-  const title = `${raw} | Veldex Fabrications`.length <= 62 ? `${raw} | Veldex Fabrications` : `${raw} | Veldex`;
+  // Brand suffix only when it fits — Google cuts titles off at ~60 characters
+  const title = `${raw} | Veldex Fabrications`.length <= 62 ? `${raw} | Veldex Fabrications`
+    : `${raw} | Veldex`.length <= 62 ? `${raw} | Veldex` : raw;
   return pageMetadata({
     title,
     description: (article.metaDescription || article.excerpt).slice(0, 165),

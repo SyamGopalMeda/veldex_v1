@@ -79,10 +79,10 @@ export function Navbar() {
         <nav className="vx-nav-inner" aria-label="Main">
           {/* Logo */}
           <Link href="/" className="vx-nav-brand" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', textDecoration: 'none', color: 'inherit' }}>
-            <img src="/images/logo-128.png" alt="Veldex Fabrications Logo" style={{ width: '40px', height: '40px', objectFit: 'contain', borderRadius: '3px' }} />
+            <img src="/images/logo-128.png" alt="Veldex Fabrications OPC Private Limited logo" style={{ width: '40px', height: '40px', objectFit: 'contain', borderRadius: '3px' }} />
             <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
               <span style={{ fontWeight: 600, fontSize: '1.05rem', letterSpacing: '0.16em' }}>VELDEX</span>
-              <span className="vx-mono" style={{ fontSize: '0.58rem', letterSpacing: '0.22em', opacity: 0.6, marginTop: '0.3rem' }}>FABRICATIONS</span>
+              <span className="vx-mono" style={{ fontSize: 'clamp(0.48rem, 2.2vw, 0.58rem)', letterSpacing: 'clamp(0.04em, 0.3vw, 0.22em)', whiteSpace: 'nowrap', opacity: 0.6, marginTop: '0.3rem' }}>FABRICATIONS OPC PRIVATE LIMITED</span>
             </span>
           </Link>
 

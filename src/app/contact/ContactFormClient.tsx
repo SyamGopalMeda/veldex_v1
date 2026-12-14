@@ -101,7 +101,7 @@ export function ContactFormClient() {
             <div>
               <strong>Message sent successfully!</strong>
               <p>
-                Thank you for reaching out to Veldex Fabrications. Our team will review your requirements and get in touch with you shortly.
+                Thank you for reaching out to Veldex Fabrications OPC Private Limited. Our team will review your requirements and get in touch with you shortly.
               </p>
             </div>
           </div>

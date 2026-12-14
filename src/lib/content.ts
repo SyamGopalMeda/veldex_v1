@@ -21,6 +21,7 @@ import type { WebsiteSettingsData } from '@/lib/adminStore';
 import { seedServices } from '@/lib/siteData';
 import type { Service } from '@/types';
 import { DEFAULT_SETTINGS } from '@/lib/settingsShared';
+import type { SocialNetwork, SocialPost } from '@/lib/social';
 export { DEFAULT_SETTINGS, toPublicSettings, type PublicSettings } from '@/lib/settingsShared';
 
 export function slugify(text: string): string {
@@ -383,4 +384,32 @@ export const getServicesView = cache(async () => {
   } catch { /* built-in list */ }
   const published = all.filter((s) => s.isPublished !== false);
   return { all, published, isPublished: (slug: string) => published.some((s) => s.slug === slug), get: (slug: string) => all.find((s) => s.slug === slug) ?? null };
+});
+
+// ═══ Social posts (managed in Admin → Social posts) ══════════════════════════
+
+const SOCIAL_TYPES: SocialNetwork[] = ['instagram', 'youtube', 'facebook'];
+
+/** Published social posts, newest first. Empty when there are none or Firestore is unreachable. */
+export const listSocialPosts = cache(async (): Promise<SocialPost[]> => {
+  try {
+    const snap = await db().collection('socialPosts').get();
+    return snap.docs
+      .map((doc) => ({ id: doc.id, d: doc.data() }))
+      .filter(({ d }) => d.status !== 'draft' && /^https:\/\//.test(str(d.url)) && str(d.title))
+      .map(({ id, d }) => ({
+        id,
+        type: SOCIAL_TYPES.includes(d.type) ? d.type : 'instagram',
+        title: str(d.title),
+        caption: str(d.caption),
+        url: str(d.url),
+        thumbnail: str(d.thumbnail),
+        relatedProject: str(d.relatedProject) || undefined,
+        createdAt: str(d.createdAt, str(d.updatedAt)),
+      }))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  } catch (err) {
+    console.warn('[content] social posts unavailable', (err as Error).message);
+    return [];
+  }
 });

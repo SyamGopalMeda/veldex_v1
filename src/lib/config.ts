@@ -15,8 +15,10 @@
 export const siteConfig = {
   // ── Brand ────────────────────────────────────────────────────────────────
   brand: {
-    name: 'Veldex Fabrications',
-    legalName: 'Veldex Fabrications (OPC) Private Limited',
+    name: 'Veldex Fabrications OPC Private Limited',
+    legalName: 'Veldex Fabrications OPC Private Limited',
+    /** Short form for browser-tab titles, where the full name would be cut off. */
+    shortName: 'Veldex Fabrications',
     tagline: 'Precision in Every Cut. Perfection in Every Detail.',
     description:
       'Custom metal fabrication specialists in Vijayawada — automated gates, architectural railings, spiral staircases, Kerala-style gazebos, and structural metalwork.',
@@ -73,7 +75,7 @@ export const siteConfig = {
   // ── Copyright ─────────────────────────────────────────────────────────────
   copyright: {
     year: 2026,
-    text: '© 2026 Veldex Fabrications. All Rights Reserved.',
+    text: '© 2026 Veldex Fabrications OPC Private Limited. All Rights Reserved.',
   },
 } as const;
 

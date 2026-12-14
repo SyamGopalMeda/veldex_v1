@@ -20,7 +20,7 @@ export default function AdminLoginPage() {
           <img src="/images/logo-128.png" alt="" width={44} height={44} style={{ borderRadius: 11 }} />
           <div>
             <div className="adm-brand-name">VELDEX</div>
-            <div className="adm-brand-sub">Fabrications</div>
+            <div className="adm-brand-sub">Fabrications OPC Private Limited</div>
           </div>
         </div>
         <div style={{ position: 'relative', maxWidth: 460 }}>
@@ -39,14 +39,14 @@ export default function AdminLoginPage() {
 
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 0' }}>
           <div style={{ width: '100%', maxWidth: 400 }}>
-            <img src="/images/logo-128.png" alt="Veldex Fabrications" width={52} height={52} style={{ borderRadius: 13, marginBottom: 20 }} />
+            <img src="/images/logo-128.png" alt="Veldex Fabrications OPC Private Limited" width={52} height={52} style={{ borderRadius: 13, marginBottom: 20 }} />
             <h1 style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-.025em', margin: 0, color: 'var(--adm-text)' }}>Sign in</h1>
             <p style={{ margin: '6px 0 28px', color: 'var(--adm-muted)', fontSize: 14.5 }}>Use your Veldex administrator account.</p>
             <AdminLoginForm />
           </div>
         </div>
 
-        <p style={{ textAlign: 'center', fontSize: 12, color: 'var(--adm-muted)', margin: 0 }}>© {new Date().getFullYear()} Veldex Fabrications · Vijayawada</p>
+        <p style={{ textAlign: 'center', fontSize: 12, color: 'var(--adm-muted)', margin: 0 }}>© {new Date().getFullYear()} Veldex Fabrications OPC Private Limited · Vijayawada</p>
       </main>
     </div>
   );

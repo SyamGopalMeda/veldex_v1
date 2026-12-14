@@ -147,6 +147,7 @@ export function organizationSchema(live?: { phoneHref?: string; email?: string; 
     '@id': ORG_ID,
     name: siteConfig.brand.name,
     legalName: siteConfig.brand.legalName,
+    alternateName: ['Veldex Fabrications', 'Veldex Fabrications (OPC) Private Limited', 'Veldex', 'veldexfabrications'],
     url: SITE_URL,
     logo: abs('/images/logo.png'),
     image: abs(OG_IMAGE),
@@ -178,6 +179,8 @@ export function websiteSchema() {
     '@id': `${SITE_URL}/#website`,
     url: SITE_URL,
     name: siteConfig.brand.name,
+    // How people type the brand into Google — helps Google match brand searches to this site
+    alternateName: ['Veldex Fabrications', 'Veldex', 'veldexfabrications'],
     inLanguage: 'en-IN',
     publisher: { '@id': ORG_ID },
   };

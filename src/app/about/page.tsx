@@ -57,7 +57,7 @@ export default function AboutPage() {
         crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
         kicker="Our story & capabilities"
         title={['Built on trust.', 'Engineered to last.']}
-        lead="From precision laser-cut screens to heavy-duty cantilever gate assemblies, Veldex Fabrications is committed to setting new benchmarks in architectural metal engineering."
+        lead="From precision laser-cut screens to heavy-duty cantilever gate assemblies, Veldex Fabrications OPC Private Limited is committed to setting new benchmarks in architectural metal engineering."
         image="/images/hero/hero-welding.jpg"
         imageAlt="Welder at work in warm workshop light"
         actions={
@@ -82,7 +82,7 @@ export default function AboutPage() {
               className="vx-about-ethos-head"
             />
             <Reveal className="vx-about-copy">
-              <p>At Veldex Fabrications, metal is more than a structural material — it is the architectural spine of modern homes, commercial complexes, and industrial installations.</p>
+              <p>At Veldex Fabrications OPC Private Limited, metal is more than a structural material — it is the architectural spine of modern homes, commercial complexes, and industrial installations.</p>
               <p>Rooted in deep fabrication experience and practical workshop mastery, our team approaches every custom gate, spiral staircase, and rooftop gazebo with uncompromising tolerances. We combine heavy-gauge steels with automated drive hardware to ensure long-lasting performance under challenging weather conditions.</p>
               <p>Whether designing a trackless cantilever gate for a luxury villa or outfitting an entire commercial balcony facade with toughened glass balustrades, we manage every step from initial on-site CAD measurement to final PU coating.</p>
             </Reveal>

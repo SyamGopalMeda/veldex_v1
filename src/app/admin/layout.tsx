@@ -5,7 +5,7 @@ import './admin.css';
 
 export const metadata: Metadata = {
   title: 'Admin Console | Veldex Fabrications',
-  description: 'Veldex Fabrications Content & Lead Management System',
+  description: 'Veldex Fabrications OPC Private Limited Content & Lead Management System',
   robots: {
     index: false,
     follow: false,

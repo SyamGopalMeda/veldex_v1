@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/adminGuard';
 import { getAdminFirestore } from '@/lib/firebaseAdmin';
 import type { AdminSocialPost } from '@/lib/adminStore';
+import { revalidateSite } from '@/lib/content';
+import { socialUrlError } from '@/lib/social';
 
 const COLLECTION = 'socialPosts';
 const TYPES = ['instagram', 'youtube', 'facebook'] as const;
@@ -46,15 +48,20 @@ export async function POST(request: NextRequest) {
     if (!title || !url) {
       return NextResponse.json({ success: false, error: 'Title and post URL are required' }, { status: 400 });
     }
-    if (!/^https:\/\//i.test(url)) {
-      return NextResponse.json({ success: false, error: 'Post URL must start with https://' }, { status: 400 });
+    const type = TYPES.includes(body.type) ? body.type : 'instagram';
+    const urlError = socialUrlError(type, url);
+    if (urlError) return NextResponse.json({ success: false, error: urlError }, { status: 400 });
+    const thumbnail = String(body.thumbnail ?? '').trim();
+    if (thumbnail && !/^\/(?!\/)[\w\-./%]+$/.test(thumbnail) && !/^https:\/\//.test(thumbnail)) {
+      return NextResponse.json({ success: false, error: 'Choose a valid thumbnail image.' }, { status: 400 });
     }
     const record = {
-      type: TYPES.includes(body.type) ? body.type : 'instagram',
+      type,
       title,
       caption: String(body.caption ?? '').trim(),
       url,
-      thumbnail: String(body.thumbnail ?? '').trim(),
+      thumbnail,
+      relatedProject: /^[a-z0-9-]{1,80}$/.test(String(body.relatedProject ?? '')) ? String(body.relatedProject) : '',
       status: body.status === 'draft' ? 'draft' : 'published',
       updatedAt: new Date().toISOString(),
     };
@@ -63,9 +70,11 @@ export async function POST(request: NextRequest) {
       const ref = col.doc(String(body.id));
       if (!(await ref.get()).exists) return NextResponse.json({ success: false, error: 'Post not found' }, { status: 404 });
       await ref.set(record, { merge: true });
+      revalidateSite();
       return NextResponse.json({ success: true, post: toPost(ref.id, { ...(await ref.get()).data() }) });
     }
     const ref = await col.add({ ...record, createdAt: record.updatedAt });
+    revalidateSite();
     return NextResponse.json({ success: true, post: toPost(ref.id, { ...record, createdAt: record.updatedAt }) });
   } catch (err) {
     console.error('[Social API] Save error:', err);
@@ -83,6 +92,7 @@ export async function DELETE(request: NextRequest) {
     const ref = getAdminFirestore().collection(COLLECTION).doc(id);
     if (!(await ref.get()).exists) return NextResponse.json({ success: false, error: 'Post not found' }, { status: 404 });
     await ref.delete();
+    revalidateSite();
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('[Social API] Delete error:', err);

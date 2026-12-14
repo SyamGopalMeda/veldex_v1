@@ -1,7 +1,7 @@
 # Firebase App Hosting configuration
 # https://firebase.google.com/docs/app-hosting/configure
 runConfig:
-  minInstances: 0      # scale to zero when idle (lowest cost)
+  minInstances: 0 # scale to zero when idle (lowest cost)
   maxInstances: 4
   concurrency: 80
   cpu: 1
@@ -10,25 +10,25 @@ runConfig:
 env:
   # Public Firebase web config (not secrets — these identify the project)
   - variable: NEXT_PUBLIC_FIREBASE_API_KEY
-    value: AIzaSyDxQ52wGfJj8YbIcWiig4_zmBNEeebDRwo
+    value: AIzaSyCT95C3ePQQS60oAbF5nJt3M0lUJ17P9r0
   - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-    value: veldex-c8a64.firebaseapp.com
+    value: veldex-fabrication.firebaseapp.com
   - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
-    value: veldex-c8a64
+    value: veldex-fabrication
   - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-    value: veldex-c8a64.firebasestorage.app
+    value: veldex-fabrication.firebasestorage.app
   - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
-    value: "532773917847"
+    value: "314067673617"
   - variable: NEXT_PUBLIC_FIREBASE_APP_ID
-    value: 1:532773917847:web:a0ae222bad5af30eb045d2
+    value: 1:314067673617:web:b73af267b480e9804ec7b0
   - variable: NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
-    value: G-DVCLDXEX9B
+    value: G-1BPHQX4T9M
 
   # Canonical site address used for SEO (canonical URLs, sitemap, robots, schema).
-  # Change this ONE value to https://www.veldexfabrications.com once that domain
-  # is connected in Firebase App Hosting, then redeploy.
+  # The custom domain is connected in Firebase App Hosting, so search engines are
+  # told this is the real address (the *.hosted.app URL still works).
   - variable: NEXT_PUBLIC_BASE_URL
-    value: https://veldex-web--veldex-c8a64.asia-southeast1.hosted.app
+    value: https://veldexfabrications.com
     availability:
       - BUILD
       - RUNTIME
@@ -36,6 +36,17 @@ env:
   # Server-only: administrator allowlist. The Admin SDK uses the backend's own
   # service account in production, so no private key is deployed.
   - variable: ADMIN_EMAILS
-    value: admin@veldexfabrications.com,syamgopalmeda@gmail.com
+    value: admin_veldex@veldexfabrications.com,admin@veldexfabrications.com,syamgopalmeda@gmail.com
     availability:
+      - RUNTIME
+  - variable: NEXT_SERVER_ACTIONS_KEY
+    secret: next-server-actions-key
+
+  # Keeps form submissions (Server Actions) working across deploys: a page that
+  # was open before a deploy can still submit the contact/quote form.
+  # Value lives in Cloud Secret Manager — never in this file.
+  - variable: NEXT_SERVER_ACTIONS_ENCRYPTION_KEY
+    secret: next-server-actions-key
+    availability:
+      - BUILD
       - RUNTIME

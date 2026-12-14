@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: PAGE_SEO.home.title,
-    template: `%s | ${siteConfig.brand.name}`,
+    template: `%s | ${siteConfig.brand.shortName}`,
   },
   description: PAGE_SEO.home.description,
   applicationName: siteConfig.brand.name,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   publisher: siteConfig.brand.name,
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   formatDetection: { telephone: true, email: true, address: false },
-  icons: { icon: '/favicon.ico', apple: '/images/logo.png' },
+  icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
   openGraph: {
     type: 'website',
     locale: 'en_IN',

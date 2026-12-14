@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { getStorage } from 'firebase-admin/storage';
 import { getAdminApp } from '@/lib/firebaseAdmin';
 
-export const BUCKET = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || 'veldex-c8a64.firebasestorage.app';
+export const BUCKET = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || 'veldex-fabrication.firebasestorage.app';
 export const bucket = () => getStorage(getAdminApp()).bucket(BUCKET);
 
 export async function storageReady(): Promise<boolean> {

@@ -6,6 +6,8 @@ import type { AdminSocialPost } from '@/lib/adminStore';
 import { ConfirmDialog } from '@/components/admin/ui/ConfirmDialog';
 import { Toast, ToastNotification } from '@/components/admin/ui/Toast';
 import { PageHead, Empty, Skeleton, StatusBadge } from '@/components/admin/ui/adm';
+import { ImageField } from '@/components/admin/ui/MediaPicker';
+import { parseSocialUrl } from '@/lib/social';
 
 function InstagramIcon({ size = 16 }: { size?: number }) {
   return (
@@ -34,8 +36,8 @@ const TYPE_META = {
   facebook: { label: 'Facebook', icon: Facebook, color: '#1877F2' },
 } as const;
 type PostType = keyof typeof TYPE_META;
-type Draft = { id?: string; type: PostType; title: string; caption: string; url: string; thumbnail: string; status: 'published' | 'draft' };
-const EMPTY: Draft = { type: 'instagram', title: '', caption: '', url: '', thumbnail: '', status: 'published' };
+type Draft = { id?: string; type: PostType; title: string; caption: string; url: string; thumbnail: string; relatedProject: string; status: 'published' | 'draft' };
+const EMPTY: Draft = { type: 'instagram', title: '', caption: '', url: '', thumbnail: '', relatedProject: '', status: 'published' };
 
 export default function AdminSocialPostsPage() {
   const [posts, setPosts] = useState<AdminSocialPost[] | null>(null);
@@ -44,7 +46,7 @@ export default function AdminSocialPostsPage() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [saving, setSaving] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
-  const [images, setImages] = useState<string[]>([]);
+  const [projects, setProjects] = useState<{ slug: string; title: string }[]>([]);
   const [toast, setToast] = useState<ToastNotification | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const notify = (message: string, type: ToastNotification['type'] = 'success') => {
@@ -58,7 +60,7 @@ export default function AdminSocialPostsPage() {
 
   useEffect(() => {
     load();
-    fetch('/api/admin/media', { cache: 'no-store' }).then((r) => r.json()).then((d) => setImages((d.items || []).map((i: { url: string }) => i.url))).catch(() => {});
+    fetch('/api/admin/projects', { cache: 'no-store' }).then((r) => r.json()).then((d) => setProjects((d.projects || []).map((p: { slug: string; title: string }) => ({ slug: p.slug, title: p.title })))).catch(() => {});
   }, []);
 
   const submit = async (e: React.FormEvent) => {
@@ -108,7 +110,7 @@ export default function AdminSocialPostsPage() {
       <PageHead
         eyebrow="Content"
         title="Social posts & reels"
-        description="Keep track of the Instagram reels, YouTube videos and Facebook posts that show Veldex's work."
+        description="Instagram reels, YouTube videos and Facebook posts of your work. Published posts appear on the website's Projects page under “Watch our work”."
         actions={<button type="button" className="adm-btn adm-btn-signal" onClick={() => setDraft({ ...EMPTY })}><Plus size={16} /> Add post</button>}
       />
 
@@ -147,7 +149,7 @@ export default function AdminSocialPostsPage() {
                   <div style={{ fontSize: 12, color: 'var(--adm-muted)' }}>Added {p.date}</div>
                   <div style={{ marginTop: 'auto', paddingTop: 12, display: 'flex', gap: 6 }}>
                     <a className="adm-btn adm-btn-ghost adm-btn-sm" href={p.url} target="_blank" rel="noopener noreferrer" style={{ flex: 1 }}><ExternalLink size={14} /> Open</a>
-                    <button type="button" className="adm-btn adm-btn-ghost adm-btn-icon" onClick={() => setDraft({ id: p.id, type: p.type as PostType, title: p.title, caption: p.caption, url: p.url, thumbnail: p.thumbnail, status: p.status })} aria-label={`Edit ${p.title}`}><Pencil size={14} /></button>
+                    <button type="button" className="adm-btn adm-btn-ghost adm-btn-icon" onClick={() => setDraft({ id: p.id, type: p.type as PostType, title: p.title, caption: p.caption, url: p.url, thumbnail: p.thumbnail, relatedProject: p.relatedProject ?? '', status: p.status })} aria-label={`Edit ${p.title}`}><Pencil size={14} /></button>
                     <button type="button" className="adm-btn adm-btn-ghost adm-btn-icon" onClick={() => setDeleteId(p.id)} aria-label={`Delete ${p.title}`}><Trash2 size={14} /></button>
                   </div>
                 </div>
@@ -176,15 +178,24 @@ export default function AdminSocialPostsPage() {
               <label className="adm-field"><span>Title</span><input className="adm-input" required maxLength={120} value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} placeholder="e.g. Laser-cut gate installation, Vijayawada" /></label>
               <label className="adm-field"><span>Post URL</span><input className="adm-input" required type="url" pattern="https://.*" value={draft.url} onChange={(e) => setDraft({ ...draft, url: e.target.value })} placeholder="https://www.instagram.com/reel/…" /></label>
               <label className="adm-field"><span>Caption</span><textarea className="adm-textarea" rows={3} maxLength={600} value={draft.caption} onChange={(e) => setDraft({ ...draft, caption: e.target.value })} /></label>
-              <label className="adm-field">
-                <span>Thumbnail</span>
-                <select className="adm-select" value={draft.thumbnail} onChange={(e) => setDraft({ ...draft, thumbnail: e.target.value })}>
-                  <option value="">No thumbnail</option>
-                  {images.map((u) => <option key={u} value={u}>{u.replace('/images/', '')}</option>)}
+              <ImageField
+                label="Thumbnail"
+                folder="social"
+                value={draft.thumbnail}
+                onChange={(u) => setDraft({ ...draft, thumbnail: u })}
+                help={draft.type === 'youtube' ? 'Optional — the YouTube video’s own thumbnail is used if you leave this empty.' : 'Shown on the website card. Use a still from the reel (portrait works best).'}
+              />
+              <label className="adm-field"><span>Related project (optional)</span>
+                <select className="adm-select" value={draft.relatedProject} onChange={(e) => setDraft({ ...draft, relatedProject: e.target.value })}>
+                  <option value="">None</option>
+                  {projects.map((p) => <option key={p.slug} value={p.slug}>{p.title}</option>)}
                 </select>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {draft.thumbnail && <img src={draft.thumbnail} alt="" style={{ marginTop: 8, width: 140, aspectRatio: '4/3', objectFit: 'cover', borderRadius: 10 }} />}
               </label>
+              {draft.url && (
+                <p className="adm-help" style={{ margin: 0 }}>
+                  {parseSocialUrl(draft.type, draft.url).embedUrl ? 'Plays on the website (Projects page → “Watch our work”).' : draft.type === 'facebook' ? 'Opens on Facebook when visitors tap it.' : 'This link is a profile or page, not a single reel/video — visitors will be sent to it instead of a player.'}
+                </p>
+              )}
               <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5, fontWeight: 500 }}>
                 <button type="button" role="switch" className="adm-switch" aria-checked={draft.status === 'published'} onClick={() => setDraft({ ...draft, status: draft.status === 'published' ? 'draft' : 'published' })} aria-label="Published" />
                 {draft.status === 'published' ? 'Published' : 'Draft'}

@@ -70,7 +70,7 @@ const basePolicySections: PolicySection[] = [
     summary:
       'We do not sell, trade, or rent your personal information. We may share your information with trusted service providers who help us operate our website and services.',
     details: [
-      'Zero Data Commercialization: Veldex Fabrications strictly never sells, leases, or trades your personal details to third-party advertisers.',
+      'Zero Data Commercialization: Veldex Fabrications OPC Private Limited strictly never sells, leases, or trades your personal details to third-party advertisers.',
       'Trusted Logistics & Service Partners: Essential details (such as delivery contact numbers and project site address) may be shared with trusted logistics and transport personnel for site deliveries.',
       'Legal Compliance: Disclosures are made solely if mandated by applicable law, statutory authorities, or court orders.',
     ],
@@ -262,7 +262,7 @@ export function PrivacyPolicyView() {
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy policy' }]}
         kicker="Our commitment"
         title={['Privacy policy']}
-        lead="Your privacy is important to us. This policy explains how Veldex Fabrications collects, uses and protects your personal information."
+        lead="Your privacy is important to us. This policy explains how Veldex Fabrications OPC Private Limited collects, uses and protects your personal information."
         meta={
           <dl className="vx-privacy-dates">
             <div>
@@ -340,7 +340,7 @@ export function PrivacyPolicyView() {
           {/* ── Policy body ────────────────────────────────────────────────── */}
           <div className="vx-privacy-body">
             <p className="vx-privacy-intro">
-              At Veldex Fabrications, we respect your privacy and are committed to protecting your personal information.
+              At Veldex Fabrications OPC Private Limited, we respect your privacy and are committed to protecting your personal information.
               This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit
               our website or use our services.
             </p>

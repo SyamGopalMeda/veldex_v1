@@ -41,7 +41,7 @@ export function WhatsAppFAB() {
       href={siteConfig.social.whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Veldex Fabrications on WhatsApp"
+      aria-label="Chat with Veldex Fabrications OPC Private Limited on WhatsApp"
       className={`vx-fab ${hidden ? 'is-hidden' : ''}`}
       tabIndex={hidden ? -1 : undefined}
       aria-hidden={hidden || undefined}

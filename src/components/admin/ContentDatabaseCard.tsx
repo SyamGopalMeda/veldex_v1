@@ -39,7 +39,7 @@ export function ContentDatabaseCard() {
   return (
     <Card
       title="Content database"
-      subtitle={status?.complete ? 'All website content is stored in the database and editable here.' : 'Built-in website content that is not yet stored in the database.'}
+      subtitle={!status ? 'Checking the database…' : status.complete ? 'All website content is stored in the database and editable here.' : 'Built-in website content that is not yet stored in the database.'}
       action={<a className="adm-btn adm-btn-ghost" href="/api/admin/backup" download><Download size={15} /> Download backup</a>}
     >
       {error && <p role="alert" style={{ margin: '0 0 12px', color: 'var(--adm-bad)', fontSize: 13.5 }}>{error}</p>}

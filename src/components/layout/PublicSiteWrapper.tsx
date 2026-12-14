@@ -5,6 +5,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { WhatsAppFAB } from '@/components/layout/WhatsAppFAB';
 import { FirebaseAnalytics } from '@/components/layout/FirebaseAnalytics';
+import { GoogleTagManager } from '@/components/layout/GoogleTagManager';
 
 export function PublicSiteWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -21,6 +22,7 @@ export function PublicSiteWrapper({ children }: { children: React.ReactNode }) {
       <Footer />
       <WhatsAppFAB />
       <FirebaseAnalytics />
+      <GoogleTagManager />
     </>
   );
 }

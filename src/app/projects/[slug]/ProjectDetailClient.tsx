@@ -19,7 +19,9 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { ProjectData } from '@/lib/projectsData';
+import { siteConfig } from '@/lib/config';
 import { SectionHead, CtaBand, Reveal } from '@/components/vx/kit';
+import { useSiteSettings } from '@/components/layout/SiteSettingsContext';
 
 interface Props {
   project: ProjectData;
@@ -30,6 +32,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const WORD_STEP = 70;
 
 export function ProjectDetailClient({ project, relatedProjects }: Props) {
+  const { social } = useSiteSettings();
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(0);
@@ -290,7 +293,7 @@ export function ProjectDetailClient({ project, relatedProjects }: Props) {
                     </svg>
                   </a>
                   <a
-                    href={`https://www.instagram.com/veldexfabrications`}
+                    href={social.instagram || siteConfig.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="vx-pd-share-btn"

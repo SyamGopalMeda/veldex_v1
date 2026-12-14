@@ -162,11 +162,11 @@ export function AdminLayoutClient({ children }: AdminLayoutClientProps) {
     <div className="admin-root adm-shell antialiased">
       {/* ── Sidebar (desktop) ── */}
       <aside className={`adm-sidebar ${collapsed ? 'is-collapsed' : ''}`} aria-label="Admin navigation">
-        <Link href="/admin" className="adm-brand" aria-label="Veldex admin dashboard">
+        <Link href="/admin" className="adm-brand" aria-label="Veldex Fabrications OPC Private Limited admin dashboard">
           <img src="/images/logo-128.png" alt="" />
           <div className="adm-hide-collapsed">
             <div className="adm-brand-name">VELDEX</div>
-            <div className="adm-brand-sub">Admin console</div>
+            <div className="adm-brand-sub">Fabrications OPC Private Limited</div>
           </div>
         </Link>
         <nav className="adm-nav">{navList(undefined, collapsed)}</nav>
@@ -192,7 +192,7 @@ export function AdminLayoutClient({ children }: AdminLayoutClientProps) {
                 <img src="/images/logo-128.png" alt="" />
                 <div>
                   <div className="adm-brand-name">VELDEX</div>
-                  <div className="adm-brand-sub">Admin console</div>
+                  <div className="adm-brand-sub">Fabrications OPC Private Limited</div>
                 </div>
               </div>
               <button type="button" onClick={() => setMobileMenuOpen(false)} className="adm-iconbtn" style={{ color: '#fff' }} aria-label="Close menu">

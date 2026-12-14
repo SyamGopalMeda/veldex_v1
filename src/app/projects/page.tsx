@@ -1,12 +1,13 @@
 import { Metadata } from 'next';
 import { pageMetadata, PAGE_SEO, abs, breadcrumbSchema, itemListSchema } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { listProjects } from '@/lib/content';
+import { listProjects, listSocialPosts } from '@/lib/content';
 import Link from 'next/link';
 import { ArrowUpRight, ArrowRight, Award, ShieldCheck, Sparkles, Users2, Building, MapPin } from 'lucide-react';
 import { siteConfig } from '@/lib/config';
 import { PageHero, SectionHead, CtaBand, Reveal } from '@/components/vx/kit';
 import { ProjectsListingClient } from './ProjectsListingClient';
+import { SocialShowcase } from '@/components/vx/SocialShowcase';
 
 export const revalidate = 1800;
 
@@ -27,7 +28,7 @@ const stats = [
 ];
 
 export default async function ProjectsPage() {
-  const allProjects = await listProjects();
+  const [allProjects, socialPosts] = await Promise.all([listProjects(), listSocialPosts()]);
   return (
     <div className="vx">
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': abs('/projects#page'), url: abs('/projects'), name: 'Veldex Fabrications project gallery', inLanguage: 'en-IN' }} />
@@ -78,6 +79,9 @@ export default async function ProjectsPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* ── 03 WATCH OUR WORK — reels & videos from Admin → Social posts (hidden when none) ── */}
+      <SocialShowcase posts={socialPosts} num="03" />
 
       {/* ── CTA ──────────────────────────────────────────────────────────── */}
       <CtaBand

@@ -55,10 +55,10 @@ export function Footer() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '2.75rem', padding: '3.5rem 0' }}>
           <div>
             <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.8rem', textDecoration: 'none', color: '#fff', marginBottom: '1.25rem' }}>
-              <img src="/images/logo-128.png" alt="Veldex Fabrications Logo" style={{ width: '42px', height: '42px', objectFit: 'contain', borderRadius: '3px' }} />
+              <img src="/images/logo-128.png" alt="Veldex Fabrications OPC Private Limited logo" style={{ width: '42px', height: '42px', objectFit: 'contain', borderRadius: '3px' }} />
               <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
                 <span style={{ fontWeight: 600, fontSize: '1.05rem', letterSpacing: '0.16em' }}>VELDEX</span>
-                <span className="vx-mono" style={{ fontSize: '0.58rem', letterSpacing: '0.22em', opacity: 0.55, marginTop: '0.3rem' }}>FABRICATIONS</span>
+                <span className="vx-mono" style={{ fontSize: '0.58rem', letterSpacing: '0.22em', opacity: 0.55, marginTop: '0.3rem' }}>FABRICATIONS OPC PRIVATE LIMITED</span>
               </span>
             </Link>
             <p style={{ color: 'var(--vx-muted-dark)', fontSize: '0.92rem', lineHeight: 1.7, margin: 0, maxWidth: '290px' }}>
@@ -67,7 +67,7 @@ export function Footer() {
             <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.5rem' }}>
               <a href={S.social.instagram || siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="vx-foot-link"
                 style={{ width: 40, height: 40, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--vx-line-dark-2)', borderRadius: 4 }}
-                aria-label="Veldex Fabrications on Instagram">
+                aria-label="Veldex Fabrications OPC Private Limited on Instagram">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>

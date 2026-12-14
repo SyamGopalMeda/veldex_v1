@@ -99,7 +99,7 @@ export async function runMigration(): Promise<Record<string, number>> {
 
 /** Everything the website's content and leads depend on, as one JSON document. */
 export async function exportBackup() {
-  const cols = ['projects', 'articles', 'services', 'settings', 'enquiries', 'products'];
+  const cols = ['projects', 'articles', 'services', 'settings', 'socialPosts', 'enquiries', 'products'];
   const database: Record<string, Record<string, unknown>> = {};
   for (const c of cols) {
     const snap = await db().collection(c).get();
